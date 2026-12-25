@@ -61,19 +61,19 @@ struct NextcloudVersion: Comparable {
 final class NCBrandOptions: @unchecked Sendable {
     static let shared = NCBrandOptions()
 
-    var brand: String = "Nextcloud"
-    var brandUserAgent: String = ""
-    var textCopyrightNextcloudiOS: String = "Nextcloud Matheria for iOS %@ © 2026"
-    var textCopyrightNextcloudServer: String = "Nextcloud Server %@"
+    var brand: String = "Viettel Workspace"
+    var brandUserAgent: String = "ViettelWorkspace"
+    var textCopyrightNextcloudiOS: String = "Viettel Workspace for iOS %@ © 2026"
+    var textCopyrightNextcloudServer: String = "Viettel Workspace Server %@"
     var loginBaseUrl: String = ""
     var pushNotificationServerProxy: String = ""
-    var linkLoginHost: String = "https://nextcloud.com/install"
-    var linkloginPreferredProviders: String = "https://nextcloud.com/signup-ios"
+    var linkLoginHost: String = "https://viettelidc.com.vn"
+    var linkloginPreferredProviders: String = "https://viettelidc.com.vn"
     var webLoginAutenticationProtocol: String = "nc://"                                        // example "abc://"
-    var privacy: String = "https://nextcloud.com/privacy"
-    var sourceCode: String = "https://github.com/nextcloud/ios"
+    var privacy: String = ""
+    var sourceCode: String = ""
     var mobileconfig: String = "/remote.php/dav/provisioning/apple-provisioning.mobileconfig"
-    var appStoreUrl: String = "https://apps.apple.com/in/app/nextcloud/id1125420102"
+    var appStoreUrl: String = ""
 
     var doNotAskPasscodeAtStartup: Bool = false
 
@@ -81,14 +81,14 @@ final class NCBrandOptions: @unchecked Sendable {
     var folderDefaultAutoUpload: String = "Photos"
 
     // Capabilities Group
-    var capabilitiesGroup: String = "group.it.twsweb.Crypto-Cloud"
-    var capabilitiesGroupApps: String = "group.com.nextcloud.apps"
+    var capabilitiesGroup: String = "group.com.vn.viettelidc.workspace"
+    var capabilitiesGroupApps: String = "group.com.vn.viettelidc.workspace.apps"
 
     // BRAND ONLY
     var use_AppConfig: Bool = false
 
     // Use server theming color
-    var use_themingColor: Bool = true
+    var use_themingColor: Bool = false
 
     // MDM settings
     var disable_intro: Bool = false
@@ -99,8 +99,8 @@ final class NCBrandOptions: @unchecked Sendable {
     var disable_crash_service: Bool = false
     var disable_log: Bool = false
     var disable_mobileconfig: Bool = false  
-    var disable_show_more_nextcloud_apps_in_settings: Bool = false
-    var disable_source_code_in_settings: Bool = false
+    var disable_show_more_nextcloud_apps_in_settings: Bool = true
+    var disable_source_code_in_settings: Bool = true
     /// No registration for remote notifications and no subscription on the push proxy.
     var disable_push_notification: Bool = false
     /// Hides every way to save a file to the photo library.
@@ -205,8 +205,8 @@ final class NCBrandOptions: @unchecked Sendable {
 final class NCBrandColor: @unchecked Sendable {
     static let shared = NCBrandColor()
 
-    // This is rewrited from customet theme, default is Nextcloud color
-    let customer: UIColor = UIColor(red: 0.0 / 255.0, green: 130.0 / 255.0, blue: 201.0 / 255.0, alpha: 1.0) // Nextcloud default: #0082C9
+    // This is rewrited from customet theme, default is Viettel Red (#EE0033)
+    let customer: UIColor = UIColor(red: 238.0 / 255.0, green: 0.0 / 255.0, blue: 51.0 / 255.0, alpha: 1.0) // Viettel Red: #EE0033
     var customerText: UIColor = .white
 
     // INTERNAL DEFINE COLORS
@@ -282,11 +282,11 @@ final class NCBrandColor: @unchecked Sendable {
 
             let red = UIColor(red: 182 / 255, green: 70 / 255, blue: 157 / 255, alpha: 1).cgColor
             let yellow = UIColor(red: 221 / 255, green: 203 / 255, blue: 85 / 255, alpha: 1).cgColor
-            let blue = UIColor(red: 0 / 255, green: 130 / 255, blue: 201 / 255, alpha: 1).cgColor
+            let viettelRed = UIColor(red: 238 / 255, green: 0 / 255, blue: 51 / 255, alpha: 1).cgColor
 
             let palette1 = mixPalette(steps: steps, color1: red, color2: yellow)
-            let palette2 = mixPalette(steps: steps, color1: yellow, color2: blue)
-            let palette3 = mixPalette(steps: steps, color1: blue, color2: red)
+            let palette2 = mixPalette(steps: steps, color1: yellow, color2: viettelRed)
+            let palette3 = mixPalette(steps: steps, color1: viettelRed, color2: red)
 
             return palette1 + palette2 + palette3
         }

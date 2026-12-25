@@ -23,6 +23,12 @@ class NCRichWorkspaceCoordinator: NSObject {
 
         guard let capabilities = NCNetworking.shared.capabilities[session.account],
               let textCreator = capabilities.directEditingCreators.first(where: { $0.editor == global.editorText }) else {
+            Task {
+                let windowScene = await SceneManager.shared.getWindowScene(controller: controller)
+                await showErrorBanner(windowScene: windowScene,
+                                      text: "_folder_info_not_supported_",
+                                      errorCode: NCGlobal.shared.errorInternalError)
+            }
             return
         }
 

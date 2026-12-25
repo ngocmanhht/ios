@@ -216,6 +216,8 @@ class NCContextMenuPlus: NSObject {
         } else {
             // FOLDER INFO
             if NCBrandOptions.shared.isServerVersion(capabilities, greaterOrEqualTo: .v18),
+               let textCreators = creatorsByEditor[global.editorText],
+               !textCreators.isEmpty,
                directory?.richWorkspace == nil,
                !isDirectoryE2EE,
                isNetworkReachable {

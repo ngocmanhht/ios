@@ -56,7 +56,13 @@ class NCSettingsModel: ObservableObject, ViewOnAppearHandling {
         accountRequest = keychain.accountRequest
         footerApp = String(format: NCBrandOptions.shared.textCopyrightNextcloudiOS, NCUtility().getVersionBuild()) + "\n\n"
         footerServer = String(format: NCBrandOptions.shared.textCopyrightNextcloudServer, capabilities.serverVersion) + "\n"
-        footerSlogan = capabilities.themingName + " - " + capabilities.themingSlogan + "\n\n"
+        let themingName = capabilities.themingName.localizedCaseInsensitiveContains("nextcloud") ? NCBrandOptions.shared.brand : capabilities.themingName
+        let themingSlogan = capabilities.themingSlogan.localizedCaseInsensitiveContains("nextcloud") ? "" : capabilities.themingSlogan
+        if !themingSlogan.isEmpty {
+            footerSlogan = themingName + " - " + themingSlogan + "\n\n"
+        } else {
+            footerSlogan = themingName + "\n\n"
+        }
     }
 
     // MARK: - All functions

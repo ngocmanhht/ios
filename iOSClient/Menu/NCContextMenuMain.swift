@@ -159,6 +159,11 @@ class NCContextMenuMain: NSObject {
         }
 
         if NCNetworking.shared.isOnline,
+           !metadata.directory {
+            savingActions.append(makeDownloadFileAction(metadata: metadata))
+        }
+
+        if NCNetworking.shared.isOnline,
            metadata.canSetAsAvailableOffline {
             savingActions.append(NCContextMenuActions.setAvailableOffline(metadatas: [metadata], isAnyOffline: metadata.isOffline, controller: controller))
         }
@@ -392,6 +397,22 @@ class NCContextMenuMain: NSObject {
         }
     }
 
+    private func makeDownloadFileAction(metadata: tableMetadata) -> UIAction {
+        return UIAction(
+            title: NSLocalizedString("_download_file_", comment: ""),
+            image: utility.loadImage(named: "arrow.down.circle", colors: [NCBrandColor.shared.iconImageColor])
+        ) { _ in
+            Task { @MainActor in
+                let results = await NCNetworking.shared.downloadFile(metadata: metadata)
+                if results.nkError == .success {
+                    await showInfoBanner(windowScene: self.windowScene, text: metadata.fileNameView)
+                } else {
+                    await showErrorBanner(windowScene: self.windowScene, error: results.nkError, context: .download(fileName: metadata.fileNameView))
+                }
+            }
+        }
+    }
+
     private func makeDeleteLocalAction(metadata: tableMetadata) -> UIAction {
         return UIAction(
             title: NSLocalizedString("_remove_local_file_", comment: ""),
@@ -407,8 +428,14 @@ class NCContextMenuMain: NSObject {
                     }
                     // Also removes the HUD if it is still queued.
                     banner?.dismiss(for: token)
+                    await showInfoBanner(windowScene: self.windowScene, text: "_local_file_removed_")
                 } else {
+                    let existsLocally = self.utilityFileSystem.fileProviderStorageExists(metadata)
                     await NCNetworking.shared.deleteCache([metadata])
+                    await showInfoBanner(
+                        windowScene: self.windowScene,
+                        text: existsLocally ? "_local_file_removed_" : "_local_file_not_found_"
+                    )
                 }
             }
         }

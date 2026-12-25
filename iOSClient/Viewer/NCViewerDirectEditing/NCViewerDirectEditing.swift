@@ -168,6 +168,39 @@ final class NCViewerDirectEditing: UIViewController, WKNavigationDelegate, WKScr
             let dropSharedWorkersScript = WKUserScript(source: "delete window.SharedWorker;", injectionTime: WKUserScriptInjectionTime.atDocumentStart, forMainFrameOnly: false)
             config.userContentController.addUserScript(dropSharedWorkersScript)
         }
+        // Suppress ONLYOFFICE Community Edition mobile view-only warning modal
+        let dismissOnlyOfficeWarningJS = """
+        (function() {
+            function dismissWarning() {
+                var modals = document.querySelectorAll('.asc-window, .modal, .modal-dialog, [role="dialog"], .dialog');
+                modals.forEach(function(el) {
+                    var txt = (el.innerText || el.textContent || '');
+                    if (txt.indexOf('Using the free Community version') !== -1 || txt.indexOf('commercial license is required') !== -1) {
+                        var btn = el.querySelector('button, .btn, .button, [result="ok"]');
+                        if (btn) { btn.click(); }
+                        el.style.display = 'none';
+                        el.style.visibility = 'hidden';
+                        if (el.parentElement && (el.parentElement.classList.contains('modal-backdrop') || el.parentElement.classList.contains('asc-window-overlay'))) {
+                            el.parentElement.style.display = 'none';
+                        }
+                    }
+                });
+                var overlays = document.querySelectorAll('.modal-backdrop, .asc-window-overlay, .asc-window-mask');
+                overlays.forEach(function(ov) {
+                    if (ov.innerText === '' && document.querySelector('.asc-window[style*="none"], .modal[style*="none"]')) {
+                        ov.style.display = 'none';
+                    }
+                });
+            }
+            dismissWarning();
+            var observer = new MutationObserver(dismissWarning);
+            if (document.documentElement) {
+                observer.observe(document.documentElement, { childList: true, subtree: true });
+            }
+        })();
+        """
+        config.userContentController.addUserScript(WKUserScript(source: dismissOnlyOfficeWarningJS, injectionTime: .atDocumentEnd, forMainFrameOnly: false))
+        view.backgroundColor = NCBrandColor.shared.customer
         if usesAdaptiveLayout {
             extendedLayoutIncludesOpaqueBars = true
             webView = AdaptiveEditorWebView(frame: .zero, configuration: config)
@@ -176,6 +209,9 @@ final class NCViewerDirectEditing: UIViewController, WKNavigationDelegate, WKScr
         }
         webView.navigationDelegate = self
         webView.uiDelegate = self
+        webView.isOpaque = false
+        webView.backgroundColor = NCBrandColor.shared.customer
+        webView.scrollView.backgroundColor = NCBrandColor.shared.customer
         webView.scrollView.isScrollEnabled = false
         webView.customUserAgent = userAgent
         view.addSubview(webView)
@@ -195,7 +231,7 @@ final class NCViewerDirectEditing: UIViewController, WKNavigationDelegate, WKScr
         if let url = URL(string: link) {
             var request = URLRequest(url: url)
             request.addValue("true", forHTTPHeaderField: "OCS-APIRequest")
-            let language = NSLocale.preferredLanguages[0] as String
+            let language = NCLanguageManager.shared.preferredAcceptLanguage
             request.addValue(language, forHTTPHeaderField: "Accept-Language")
 
             webView.load(request)

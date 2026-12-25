@@ -115,13 +115,26 @@ class NCSettingsAdvancedModel: ObservableObject, ViewOnAppearHandling {
     func clearLogFile() async {
         await Task.detached(priority: .utility) {
             NextcloudKit.flushLogger()
+            let fileManager = FileManager.default
             let logsFolder = NCPreferences.sharedLogDirectory
-                ?? FileManager.default.urls(for: .documentDirectory, in: .userDomainMask).first!
+                ?? fileManager.urls(for: .documentDirectory, in: .userDomainMask).first!
                     .appendingPathComponent("Logs", isDirectory: true)
-            try? FileManager.default.removeItem(at: logsFolder)
+            if let files = try? fileManager.contentsOfDirectory(at: logsFolder, includingPropertiesForKeys: nil) {
+                for file in files {
+                    var coordError: NSError?
+                    NSFileCoordinator(filePresenter: nil).coordinate(writingItemAt: file, options: .forDeleting, error: &coordError) { url in
+                        try? fileManager.removeItem(at: url)
+                    }
+                }
+            } else {
+                try? fileManager.removeItem(at: logsFolder)
+            }
             NKLogFileManager.createLogsFolder()
         }.value
         logFiles = []
+        logFileCleared = true
+        let windowScene = SceneManager.shared.getWindowScene(controller: controller)
+        await showInfoBanner(windowScene: windowScene, text: "_log_cleared_")
     }
 
     /// Updates the value of `selectedInterval` in the keychain.
@@ -166,6 +179,8 @@ class NCSettingsAdvancedModel: ObservableObject, ViewOnAppearHandling {
 
             // The local cleanup is done. Unblock the UI before talking to the server, which may be slow or offline.
             NCActivityIndicator.shared.stop()
+            let windowScene = SceneManager.shared.getWindowScene(controller: self.controller)
+            await showInfoBanner(windowScene: windowScene, text: "_cache_cleared_")
 
             await NCService().startRequestServicesServer(account: account, controller: self.controller)
         }

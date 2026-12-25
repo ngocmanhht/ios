@@ -1,1 +1,7 @@
-<svg width="256" height="128" version="1.1" viewBox="0 0 256 128" xmlns="http://www.w3.org/2000/svg"><g fill="none" stroke-width="22"><circle cx="40" cy="64" r="26" stroke="#fff" fill="none"/><circle cx="216" cy="64" r="26" stroke="#fff" fill="none"/><circle cx="128" cy="64" r="46" stroke="#fff" fill="none"/></g></svg>
+<svg width="256" height="128" viewBox="0 0 256 128" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <g fill="#FFFFFF">
+    <path d="M52 24C52 17.3726 57.3726 12 64 12H192C198.627 12 204 17.3726 204 24C204 24 176 42 128 42C80 42 52 24 52 24Z" opacity="0.22"/>
+    <text x="128" y="64" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Arial, sans-serif" font-size="40" font-weight="800" letter-spacing="-1">viettel</text>
+    <text x="128" y="96" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Arial, sans-serif" font-size="22" font-weight="500" letter-spacing="3.5" opacity="0.95">WORKSPACE</text>
+  </g>
+</svg>

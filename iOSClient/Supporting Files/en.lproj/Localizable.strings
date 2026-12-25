@@ -68,8 +68,8 @@
 "_more_apps_"               = "More apps";
 "_offline_files_"           = "Offline Files";
 "_mode_filename_"           = "Filename mode";
-"_warning_owncloud_"        = "You are connected to an ownCloud server. This is untested and unsupported, use at your own risk. To upgrade to Nextcloud, see https://nextcloud.com/migration.";
-"_warning_unsupported_"     = "You are using an unsupported version of Nextcloud. For the safety of your data we strongly recommend updating to the latest stable Nextcloud.";
+"_warning_owncloud_"        = "You are connected to an ownCloud server. This is untested and unsupported, use at your own risk.";
+"_warning_unsupported_"     = "You are using an unsupported version of Viettel Workspace Server. For the safety of your data we strongly recommend updating to the latest stable version.";
 "_restore_"                 = "Restore";
 "_tap_here_to_change_"      = "Tap here to change";
 "_no_albums_"               = "No albums";
@@ -284,7 +284,7 @@
 "_yesterday_"                               = "Yesterday";
 "_no_date_"                                 = "No date";
 "_access_photo_not_enabled_"                = "Access to Photos is not enabled";
-"_access_photo_not_enabled_msg_"            = "Please go to Settings → Apps → Nextcloud → Photos and enable Photo Library Access";
+"_access_photo_not_enabled_msg_"            = "Please go to Settings → Apps → Viettel Workspace → Photos and enable Photo Library Access";
 "_access_background_app_refresh_denied_"    = "\"Background App Refresh\" is denied. Please enable it in \"Settings\" otherwise, new photos or videos will not be detected when the application is in the background";
 "_tutorial_photo_view_"                     = "No photos or videos uploaded yet";
 "_remove_photo_camera_roll_"                 = "Remove from camera roll";
@@ -356,7 +356,7 @@
 "_share_password_"              = "Password protected link";
 "_enforce_password_protection_" = "Enforce password protection";
 "_shared_with_you_by_"          = "Shared with you by";
-"_share_link_search_placeholder_" = "Name, email, or Federated Cloud ID …";
+"_share_link_search_placeholder_" = "Name or email …";
 "_new_comment_"                 = "New comment …";
 "_edit_comment_"                = "Edit comment";
 "_delete_comment_"              = "Delete comment";
@@ -698,7 +698,7 @@
 "_experimental_" = "Experimental";
 "_background_upload_extension_footer_" = "Experimental: delegate automatic photo uploads to PhotoKit in the background. The compatibility setting (HEIC to JPG) is ignored, so HEIC images are uploaded in their original format.";
 "_background_upload_extension_apache_title_" = "Apache configuration required";
-"_background_upload_extension_apache_warning_" = "Servers without resumable upload support must return 501 for PhotoKit OPTIONS requests. With mod_rewrite enabled, add these rules to the Nextcloud VirtualHost before its existing rewrite rules, then reload Apache:";
+"_background_upload_extension_apache_warning_" = "Servers without resumable upload support must return 501 for PhotoKit OPTIONS requests. With mod_rewrite enabled, add these rules to the Viettel Workspace VirtualHost before its existing rewrite rules, then reload Apache:";
 "_auto_upload_suspended_" = "Automatic upload paused due to an error";
 "_auto_upload_suspended_error_" = "Automatic upload paused: %@";
 "_focused_auto_upload_" = "Focused Auto Upload";
@@ -921,3 +921,17 @@
 "_error_file_busy_" = "The file is still being transferred. Try again later.";
 "_error_login_server_not_found_" = "No server was found at this address.";
 "_preview_not_available_" = "No preview is available for this file.";
+
+// Viettel Workspace
+"_language_" = "Language";
+"_language_system_" = "System default";
+"_language_english_" = "English";
+"_language_vietnamese_" = "Vietnamese";
+"_about_viettel_workspace_" = "About Viettel Workspace";
+"_about_viettel_workspace_description_" = "Viettel Workspace is an enterprise cloud storage and collaboration platform provided by Viettel IDC, helping organizations store, share, and manage documents securely anytime, anywhere.";
+"_download_file_" = "Download";
+"_local_file_removed_" = "Local file removed";
+"_local_file_not_found_" = "No local copy to remove";
+"_cache_cleared_" = "Cache cleared";
+"_log_cleared_" = "Log cleared";
+"_folder_info_not_supported_" = "Folder info is not supported by this server";

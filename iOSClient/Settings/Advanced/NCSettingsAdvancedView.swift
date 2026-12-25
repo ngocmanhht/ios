@@ -196,7 +196,7 @@ struct NCSettingsAdvancedView: View {
                     model.updateSelectedInterval()
                 }
                 Button(action: {
-                    showCacheAlert.toggle()
+                    showCacheAlert = true
                 }, label: {
                     HStack {
                         Image(systemName: "xmark")
@@ -214,12 +214,6 @@ struct NCSettingsAdvancedView: View {
                     }
                 })
                 .tint(Color(UIColor.label))
-                .alert(NSLocalizedString("_want_delete_cache_", comment: ""), isPresented: $showCacheAlert) {
-                    Button(NSLocalizedString("_yes_", comment: ""), role: .destructive) {
-                        model.clearCache()
-                    }
-                    Button(NSLocalizedString("_cancel_", comment: ""), role: .cancel) { }
-                }
             }, header: {
                 Text(NSLocalizedString("_delete_files_desc_", comment: ""))
                     .font(.headline)
@@ -231,7 +225,7 @@ struct NCSettingsAdvancedView: View {
             // Reset Application
             Section(content: {
                 Button(action: {
-                    showExitAlert.toggle()
+                    showExitAlert = true
                 }, label: {
                     HStack {
                         Image(systemName: "xmark")
@@ -244,12 +238,6 @@ struct NCSettingsAdvancedView: View {
                     }
                 })
                 .tint(Color(UIColor.label))
-                .alert(NSLocalizedString("_want_exit_", comment: ""), isPresented: $showExitAlert) {
-                    Button(NSLocalizedString("_ok_", comment: ""), role: .destructive) {
-                        model.resetNextCloud()
-                    }
-                    Button(NSLocalizedString("_cancel_", comment: ""), role: .cancel) { }
-                }
             }, footer: {
                (
                 Text(NSLocalizedString("_exit_footer_", comment: ""))
@@ -259,6 +247,18 @@ struct NCSettingsAdvancedView: View {
                     .font(.footnote)
                )
             })
+        }
+        .alert(NSLocalizedString("_want_delete_cache_", comment: ""), isPresented: $showCacheAlert) {
+            Button(NSLocalizedString("_yes_", comment: ""), role: .destructive) {
+                model.clearCache()
+            }
+            Button(NSLocalizedString("_cancel_", comment: ""), role: .cancel) { }
+        }
+        .alert(NSLocalizedString("_want_exit_", comment: ""), isPresented: $showExitAlert) {
+            Button(NSLocalizedString("_ok_", comment: ""), role: .destructive) {
+                model.resetNextCloud()
+            }
+            Button(NSLocalizedString("_cancel_", comment: ""), role: .cancel) { }
         }
         .navigationBarTitle(NSLocalizedString("_advanced_", comment: ""))
         .navigationBarTitleDisplayMode(.inline)

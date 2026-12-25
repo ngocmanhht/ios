@@ -64,8 +64,36 @@ class NCViewerRichdocuments: UIViewController, WKNavigationDelegate, WKScriptMes
         let contentController = config.userContentController
         contentController.add(self, name: "RichDocumentsMobileInterface")
 
+        // Suppress ONLYOFFICE Community Edition mobile view-only warning modal
+        let dismissOnlyOfficeWarningJS = """
+        (function() {
+            function dismissWarning() {
+                var modals = document.querySelectorAll('.asc-window, .modal, .modal-dialog, [role="dialog"], .dialog');
+                modals.forEach(function(el) {
+                    var txt = (el.innerText || el.textContent || '');
+                    if (txt.indexOf('Using the free Community version') !== -1 || txt.indexOf('commercial license is required') !== -1) {
+                        var btn = el.querySelector('button, .btn, .button, [result="ok"]');
+                        if (btn) { btn.click(); }
+                        el.style.display = 'none';
+                        el.style.visibility = 'hidden';
+                    }
+                });
+            }
+            dismissWarning();
+            var observer = new MutationObserver(dismissWarning);
+            if (document.documentElement) {
+                observer.observe(document.documentElement, { childList: true, subtree: true });
+            }
+        })();
+        """
+        contentController.addUserScript(WKUserScript(source: dismissOnlyOfficeWarningJS, injectionTime: .atDocumentEnd, forMainFrameOnly: false))
+
+        view.backgroundColor = NCBrandColor.shared.customer
         webView = WKWebView(frame: CGRect.zero, configuration: config)
         webView.navigationDelegate = self
+        webView.isOpaque = false
+        webView.backgroundColor = NCBrandColor.shared.customer
+        webView.scrollView.backgroundColor = NCBrandColor.shared.customer
 
         if #available(iOS 16.4, *) {
             webView.isInspectable = true
@@ -82,7 +110,7 @@ class NCViewerRichdocuments: UIViewController, WKNavigationDelegate, WKScriptMes
 
         var request = URLRequest(url: URL(string: link)!)
         request.addValue("true", forHTTPHeaderField: "OCS-APIRequest")
-        let language = NSLocale.preferredLanguages[0] as String
+        let language = NCLanguageManager.shared.preferredAcceptLanguage
         request.addValue(language, forHTTPHeaderField: "Accept-Language")
 
         webView.customUserAgent = userAgent

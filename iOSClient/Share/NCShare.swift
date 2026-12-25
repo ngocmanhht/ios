@@ -347,8 +347,14 @@ extension NCShare: NCShareNetworkingDelegate {
 
         let account = NCManageDatabase.shared.getTableAccount(account: metadata.account)
         let existingShares = NCManageDatabase.shared.getTableShares(metadata: metadata)
+        var filteredSharees: [NKSharee] = []
 
         for sharee in sharees {
+            // Hide Federated Cloud / remote sharees
+            if sharee.shareType == NKShare.ShareType.federatedCloud.rawValue ||
+               sharee.shareType == NKShare.ShareType.federatedGroup.rawValue {
+                continue
+            }
             if sharee.shareWith == account?.user { continue } // do not show your own account
             if let shares = existingShares.share, shares.contains(where: {$0.shareWith == sharee.shareWith}) { continue } // do not show already existing sharees
             if metadata.ownerDisplayName == sharee.shareWith { continue } // do not show owner of the share 
@@ -357,6 +363,7 @@ extension NCShare: NCShareNetworkingDelegate {
                 label += " (\(sharee.circleInfo), \(sharee.circleOwner))"
             }
 
+            filteredSharees.append(sharee)
             dropDown.dataSource.append(label)
         }
 
@@ -367,13 +374,15 @@ extension NCShare: NCShareNetworkingDelegate {
 
         dropDown.cellNib = UINib(nibName: "NCSearchUserDropDownCell", bundle: nil)
         dropDown.customCellConfiguration = { (index: Index, _, cell: DropDownCell) in
-            guard let cell = cell as? NCSearchUserDropDownCell else { return }
-            let sharee = sharees[index]
+            guard let cell = cell as? NCSearchUserDropDownCell,
+                  index < filteredSharees.count else { return }
+            let sharee = filteredSharees[index]
             cell.setupCell(sharee: sharee, session: self.session)
         }
 
         dropDown.selectionAction = { index, _ in
-            let sharee = sharees[index]
+            guard index < filteredSharees.count else { return }
+            let sharee = filteredSharees[index]
             guard
                 let advancePermission = UIStoryboard(name: "NCShare", bundle: nil).instantiateViewController(withIdentifier: "NCShareAdvancePermission") as? NCShareAdvancePermission,
                 let navigationController = self.navigationController else { return }
